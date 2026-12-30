@@ -1,0 +1,34 @@
+=== DOMAIN ===
+lab.internal
+DC01
+=== OUs ===
+OU=Company,DC=lab,DC=internal
+OU=Users,OU=Company,DC=lab,DC=internal
+OU=Groups,OU=Company,DC=lab,DC=internal
+=== USERS ===
+SamAccountName Name        Enabled
+-------------- ----        -------
+acarter        Alex Carter    True
+pshah          Priya Shah     True
+
+=== GROUP MEMBERS ===
+IT : acarter
+Sales : pshah
+=== SHARE PERMISSIONS ===
+AccountName                      AccessControlType AccessRight
+-----------                      ----------------- -----------
+NT AUTHORITY\Authenticated Users             Allow      Change
+
+=== NTFS PERMISSIONS ===
+C:\Shares\Sales LAB\Sales:(OI)(CI)(M)
+                NT AUTHORITY\SYSTEM:(OI)(CI)(F)
+                BUILTIN\Administrators:(OI)(CI)(F)
+                CREATOR OWNER:(OI)(CI)(IO)(F)
+
+Successfully processed 1 files; Failed processing 0 files
+=== ACCESS TESTS ===
+pshah : ACCESS ALLOWED (wrote test-pshah.txt)
+acarter : ACCESS DENIED - Access to the path 'T:\test-acarter.txt' is denied.
+=== HELP DESK ===
+pshah password reset, must change at next logon
+acarter disabled (Enabled=False) then re-enabled (Enabled=True)
